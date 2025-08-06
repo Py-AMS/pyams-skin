@@ -1,6 +1,11 @@
 Changelog
 =========
 
+2.4.1
+-----
+ - don't convert to GMT in date widget data converter
+ - added support for Python 3.12
+
 2.4.0
 -----
  - added custom mapping widget and data converter
