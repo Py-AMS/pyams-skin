@@ -85,7 +85,7 @@ class DateDataConverter(BaseDatetimeDataConverter):
     def to_field_value(self, value):
         if not value:
             return None
-        return parse_date(value).date()
+        return parse_date(value, to_gmt=False).date()
 
 
 @implementer_only(IDateWidget)
