@@ -45,10 +45,15 @@ class IMenuItem(IViewlet):
     """Menu item viewlet interface"""
 
     label = TextLine(title="Menu item label")
+    
+    sub_label = TextLine(title="Menu item sub-label",
+                         required=False)
 
-    css_class = TextLine(title="Item CSS class")
+    css_class = TextLine(title="Item CSS class",
+                         required=False)
 
-    icon_class = TextLine(title="FontAwesome icon class, including prefix")
+    icon_class = TextLine(title="FontAwesome icon class, including prefix",
+                          required=False)
 
     href = TextLine(title="Link target URL",
                     required=False,
@@ -57,12 +62,18 @@ class IMenuItem(IViewlet):
     def get_href(self):
         """Complete HREF attribute getter"""
 
-    click_handler = TextLine(title="Optional Javascript click handler name")
+    click_handler = TextLine(title="Optional Javascript click handler name",
+                             required=False)
 
-    target = TextLine(title="Menu link target name")
+    target = TextLine(title="Menu link target name",
+                      required=False)
 
     modal_target = Bool(title="Link to modal dialog?",
                         default=False)
+
+
+class IDropdownMenuItem(IMenuItem):
+    """Dropdown menu item viewlet interface"""
 
 
 class IMenuDivider(IViewlet):
@@ -161,7 +172,8 @@ class IAlertMessage(IViewlet):
                     values=BOOTSTRAP_STATUS,
                     default='info')
 
-    css_class = TextLine(title="Custom alert CSS class")
+    css_class = TextLine(title="Custom alert CSS class",
+                         default='py-2')
 
     icon_class = TextLine(title="FontAwesome icon class, including prefix",
                           default='fas fa-info-circle')

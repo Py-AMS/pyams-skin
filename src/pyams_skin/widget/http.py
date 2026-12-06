@@ -54,11 +54,11 @@ class HTTPMethodWidget(HTMLFormElement, Widget):
         return self.value or (None, None)
 
     def extract(self, default=NO_VALUE):
-        params = self.request.params
-        marker = params.get(f'{self.name}-empty-marker', default)
+        request = self.request
+        marker = request.get_param(f'{self.name}-empty-marker', default)
         if marker is not default:
-            verb = params.get(f'{self.name}-verb')
-            url = params.get(f'{self.name}-url')
+            verb = request.get_param(f'{self.name}-verb')
+            url = request.get_param(f'{self.name}-url')
             return (verb, url) if verb and url else None
         return default
 

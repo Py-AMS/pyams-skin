@@ -22,15 +22,14 @@ from pyams_layer.interfaces import IPyAMSLayer
 from pyams_skin.interfaces.viewlet import IContextAction, IContextActionsViewletManager
 from pyams_template.template import template_config
 from pyams_utils.url import absolute_url
-from pyams_viewlet.manager import TemplateBasedViewletManager, WeightOrderedViewletManager, \
-    viewletmanager_config
+from pyams_viewlet.manager import TemplateBasedViewletManager, WeightOrderedViewletManager, viewletmanager_config
 from pyams_viewlet.viewlet import Viewlet
-
 
 __docformat__ = 'restructuredtext'
 
 
-@viewletmanager_config(name='pyams.context_actions', layer=IPyAMSLayer, view=Interface,
+@viewletmanager_config(name='pyams.context_actions',
+                       layer=IPyAMSLayer, view=Interface,
                        provides=IContextActionsViewletManager)
 @template_config(template='templates/actions.pt')
 class ContextActionsViewletManager(TemplateBasedViewletManager, WeightOrderedViewletManager):
@@ -75,6 +74,7 @@ class ContextAddAction(ContextAction):
     """Simple context add action"""
 
     status = 'primary'
+    css_class = 'btn-sm me-1'
     icon_class = 'fas fa-plus'
     modal_target = True
 

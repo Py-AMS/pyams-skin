@@ -19,11 +19,10 @@ from zope.interface import implementer
 from zope.schema.fieldproperty import FieldProperty
 
 from pyams_layer.interfaces import IPyAMSLayer
-from pyams_skin.interfaces.viewlet import IDropdownMenu, IMenuDivider, IMenuItem
+from pyams_skin.interfaces.viewlet import IDropdownMenu, IDropdownMenuItem, IMenuDivider, IMenuItem
 from pyams_template.template import template_config
 from pyams_viewlet.manager import TemplateBasedViewletManager, WeightOrderedViewletManager
 from pyams_viewlet.viewlet import Viewlet
-
 
 __docformat__ = 'restructuredtext'
 
@@ -45,6 +44,7 @@ class MenuItem(Viewlet):
     """Base menu item viewlet base"""
 
     label = FieldProperty(IMenuItem['label'])
+    sub_label = FieldProperty(IMenuItem['sub_label'])
     css_class = FieldProperty(IMenuItem['css_class'])
     icon_class = FieldProperty(IMenuItem['icon_class'])
     href = FieldProperty(IMenuItem['href'])
@@ -55,6 +55,25 @@ class MenuItem(Viewlet):
     def get_href(self):
         """Get complete URL from internal attribute"""
         return self.href
+
+
+@implementer(IDropdownMenuItem)
+class DropdownMenuItem(MenuItem):
+    """Dropdown menu item viewlet base"""
+
+    action_method = 'GET'
+
+    @property
+    def action_type(self):
+        return 'modal' if self.modal_target else 'redirect'
+
+    @property
+    def action_target(self):
+        return self.href
+
+    @property
+    def action_payload(self):
+        return None
 
 
 @template_config(template='templates/menu-divider.pt', layer=IPyAMSLayer)

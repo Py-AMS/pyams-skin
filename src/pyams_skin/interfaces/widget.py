@@ -248,6 +248,9 @@ class IHTMLWidget(ITextWidget):
 
     editor_data = Attribute("Custom editor data")
 
+    def get_editor_data(self, dump=True):
+        """Editor data getter"""
+
 
 #
 # HTTP method selector widget interface

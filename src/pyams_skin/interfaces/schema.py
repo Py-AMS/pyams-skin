@@ -60,6 +60,9 @@ class IBootstrapThumbnailSelection(Interface):
     def values(self):
         """Iterator over selection and columns"""
 
+    def to_json(self):
+        """Return a JSON representation of the selection"""
+
 
 @implementer(IBootstrapThumbnailSelection)
 class BootstrapThumbnailSelection(Persistent):
@@ -80,6 +83,12 @@ class BootstrapThumbnailSelection(Persistent):
     def values(self):
         """Values getter as tuple"""
         return self.selection, self.cols
+
+    def to_json(self):
+        return {
+            'selection': self.selection,
+            'cols': self.cols
+        }
 
 
 class IBootstrapThumbnailsSelectionField(IDict):

@@ -55,11 +55,10 @@ class DynamicSelectWidgetTermsFactory(SimpleVocabulary):
         """Get terms from factory"""
         value = NO_VALUE
         result = []
-        if (not self.widget.ignore_request) and (self.widget.name in self.request.params):
-            try:
-                value = self.request.params.getall(self.widget.name)
-            except AttributeError:
-                value = self.request.params.get(self.widget.name)
+        if not self.widget.ignore_request:
+            widget_value = self.request.get_param(self.widget.name)
+            if widget_value is not None:
+                value = widget_value
         if (value is NO_VALUE) and (not self.widget.ignore_context):
             value = getMultiAdapter((self.context, self.field), IDataManager).query()
         if value and (value is not NO_VALUE):

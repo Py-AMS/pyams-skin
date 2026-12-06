@@ -5,7 +5,8 @@ HTML metas headers
 HTML headers are included in rendered pages using a custom "metas" TALES extension, which relies
 on adapters providing *IHTMLContentMetas* interface:
 
-    >>> from pyramid.testing import setUp, tearDown, DummyRequest
+    >>> from pyramid.testing import setUp, tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> config = setUp(hook_zca=True)
 
     >>> from cornice import includeme as include_cornice

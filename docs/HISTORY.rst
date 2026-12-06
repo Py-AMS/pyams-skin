@@ -1,6 +1,11 @@
 Changelog
 =========
 
+3.0.0
+-----
+ - updated Python support for version 3.9 to 3.15 (3.13 is still the development platform)
+ - migrated to PyAMS v3
+
 2.4.1
 -----
  - don't convert to GMT in date widget data converter

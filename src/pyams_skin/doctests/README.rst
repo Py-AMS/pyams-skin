@@ -1,4 +1,4 @@
-from pyams_content_es.zmi import content_indexer_label==================
+==================
 PyAMS_skin package
 ==================
 
@@ -193,10 +193,10 @@ Custom form fields
     >>> content.http_method = ('POST', '/api/auth/jwt/token')
     >>> content.html_field = '<p>This is a paragraph</p>'
 
-    >>> from datetime import datetime
-    >>> content.date_field = datetime.utcnow().date()
-    >>> content.time_field = datetime.utcnow().time()
-    >>> content.datetime_field = datetime.utcnow()
+    >>> from datetime import datetime, timezone
+    >>> content.date_field = datetime.now(timezone.utc).date()
+    >>> content.time_field = datetime.now(timezone.utc).time()
+    >>> content.datetime_field = datetime.now(timezone.utc)
 
     >>> content.selection_field.get('xs')
     <pyams_skin.interfaces.schema.BootstrapThumbnailSelection object at 0x...>
@@ -434,7 +434,7 @@ Date, time and datetime widgets
 
     >>> from pyams_skin.widget.datetime import BaseDatetimeDataConverter
     >>> converter = BaseDatetimeDataConverter(IMyContent['datetime_field'], datetime_widget)
-    >>> value = datetime.utcnow()
+    >>> value = datetime.now(timezone.utc)
     >>> widget_value = converter.to_widget_value(value)
     >>> widget_value
     '...-...-...T...:...:...+00:00'

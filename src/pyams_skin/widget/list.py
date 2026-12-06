@@ -32,8 +32,7 @@ class OrderedListWidget(HTMLFormElement, SequenceWidget):
     separator = ';'
 
     def extract(self, default=NO_VALUE):
-        params = self.request.params
-        value = params.get(self.name, default)
+        value = self.request.get_param(self.name, default)
         if value is not default:
             value = tuple(value.split(self.separator))
         return value

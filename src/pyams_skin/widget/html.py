@@ -39,8 +39,7 @@ __docformat__ = 'restructuredtext'
 class HTMLWidget(TextAreaWidget):
     """HTML editor widget"""
 
-    @property
-    def editor_data(self):
+    def get_editor_data(self, dump=True):
         """Extract editor configuration from adapter"""
         configuration = queryMultiAdapter((self.context, self.request, self.form),
                                           IHTMLEditorConfiguration,
@@ -59,8 +58,12 @@ class HTMLWidget(TextAreaWidget):
         if configuration is None:
             configuration = getattr(self, 'editor_configuration', None)
         if configuration is not None:
-            return json.dumps(configuration)
+            return json.dumps(configuration) if dump else configuration
         return None
+
+    @property
+    def editor_data(self):
+        return self.get_editor_data()
 
 
 @adapter_config(required=(IHTMLField, IFormLayer), provides=IFieldWidget)

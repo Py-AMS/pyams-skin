@@ -68,14 +68,14 @@ class BootstrapThumbnailsSelectionWidget(HTMLFormElement, Widget):
 
     def extract(self, default=NO_VALUE):
         """Widget value extractor"""
-        params = self.request.params
-        marker = params.get(f'{self.name}-empty-marker', default)
+        request = self.request
+        marker = request.get_param(f'{self.name}-empty-marker', default)
         if marker is not default:
             return {
                 size: BootstrapThumbnailSelection(
-                    selection=params.get(f'{self.name}-{size}-selection'),
-                    cols=params.get(f'{self.name}-{size}-cols',
-                                    self.field.default_width.get(size)))
+                    selection=request.get_param(f'{self.name}-{size}-selection'),
+                    cols=request.get_param(f'{self.name}-{size}-cols',
+                                           self.field.default_width.get(size)))
                 for size in BOOTSTRAP_SIZES
             }
         return default
@@ -130,11 +130,11 @@ class BootstrapDevicesBooleanWidget(HTMLFormElement, Widget):
 
     def extract(self, default=NO_VALUE):
         """Widget value extractor"""
-        params = self.request.params
-        marker = params.get(f'{self.name}-empty-marker', default)
+        request = self.request
+        marker = request.get_param(f'{self.name}-empty-marker', default)
         if marker is not default:
             return {
-                size: params.get(f'{self.name}-{size}') == 'on'
+                size: request.get_param(f'{self.name}-{size}') == 'on'
                 for size in BOOTSTRAP_SIZES.keys()
             }
         return default

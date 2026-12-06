@@ -62,8 +62,8 @@ BOOTSTRAP_SIZES_VOCABULARY = SimpleVocabulary([
 
 
 BOOTSTRAP_DEVICES_ICONS = OrderedDict((
-    ('xs', 'fas fa-mobile-alt'),
-    ('sm', 'fas fa-tablet-alt'),
+    ('xs', 'fas fa-mobile-screen-button'),
+    ('sm', 'fas fa-tablet-screen-button'),
     ('md', 'fas fa-desktop'),
     ('lg', 'fas fa-tv'),
     ('xl', 'fas fa-solar-panel')

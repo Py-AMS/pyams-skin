@@ -15,8 +15,6 @@
 This module defines base adapters for breadcrumbs management.
 """
 
-__docformat__ = 'restructuredtext'
-
 from pyramid.location import lineage
 from zope.interface import Interface, implementer
 from zope.location import ILocation
@@ -28,6 +26,8 @@ from pyams_template.template import template_config
 from pyams_utils.adapter import ContextRequestViewAdapter, adapter_config
 from pyams_utils.url import absolute_url
 from pyams_viewlet.viewlet import ViewContentProvider, contentprovider_config
+
+__docformat__ = 'restructuredtext'
 
 
 @implementer(IBreadcrumbItem)

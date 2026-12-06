@@ -23,9 +23,10 @@ from zope.schema.fieldproperty import FieldProperty
 from pyams_layer.interfaces import IPyAMSLayer
 from pyams_skin.interfaces.viewlet import IAlertMessage, IHelpViewletManager
 from pyams_template.template import template_config
+from pyams_utils.factory import create_object
+from pyams_utils.interfaces.text import IHTMLRenderer
 from pyams_viewlet.manager import WeightOrderedViewletManager, viewletmanager_config
 from pyams_viewlet.viewlet import Viewlet
-
 
 __docformat__ = 'restructuredtext'
 
@@ -52,3 +53,12 @@ class AlertMessage(Viewlet):
     def message(self):
         """Translate internal message attribute"""
         return self.request.localizer.translate(self._message)
+
+    @property
+    def rendered_message(self):
+        """Get rendered message"""
+        renderer = create_object(IHTMLRenderer, name='html',
+                                 context=self.context, request=self.request, view=self.view)
+        if renderer is not None:
+            return renderer.render(self.message, self.message_renderer)
+        return ''
