@@ -1,6 +1,11 @@
 Changelog
 =========
 
+3.1.0
+-----
+ - updated dynamic select widget terms factory to also get terms, when the widget is applied to a choice field,
+   from the associated vocabulary
+
 3.0.0
 -----
  - updated Python support for version 3.9 to 3.15 (3.13 is still the development platform)

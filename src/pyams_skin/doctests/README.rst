@@ -146,7 +146,7 @@ Custom form fields
 ------------------
 
     >>> from zope.schema import Tuple, TextLine, Date, Dict, Time, Datetime, Choice
-    >>> from zope.schema.vocabulary import SimpleVocabulary
+    >>> from zope.schema.vocabulary import SimpleTerm, SimpleVocabulary
     >>> from pyams_utils.schema import HTTPMethodField, HTMLField
     >>> from pyams_skin.schema import BootstrapThumbnailsSelectionField, BootstrapDevicesBooleanField
 
@@ -160,7 +160,10 @@ Custom form fields
     ...     time_field = Time(title="Time field")
     ...     datetime_field = Datetime(title="Datetime field")
     ...     select_field = Choice(title="Select field",
-    ...                           vocabulary=SimpleVocabulary([]))
+    ...                           vocabulary=SimpleVocabulary([
+    ...                               SimpleTerm('one', title='Value one'),
+    ...                               SimpleTerm('three', title='Value three'),
+    ...                           ]))
     ...     selection_field = BootstrapThumbnailsSelectionField(title="Selections",
     ...                                                         default_width=6)
     ...     visibility_field = BootstrapDevicesBooleanField(title="Devices",
@@ -514,6 +517,10 @@ selector widget as an example:
             name="select_field"
             class="...select-widget required choice-field"
             size="1">
+        <option id="select_field-0"
+                value="one">Value one</option>
+        <option id="select_field-1"
+                value="three">Value three</option>
     </select>
     <input name="select_field-empty-marker" type="hidden" value="1" />
 
@@ -523,7 +530,7 @@ selector widget as an example:
     >>> factory.getTerms()
     [<zope.schema.vocabulary.SimpleTerm object at 0x...>, <zope.schema.vocabulary.SimpleTerm object at 0x...>]
     >>> [(term.value, term.title) for term in factory.getTerms()]
-    [('one', 'Value one'), ('two', 'Value two')]
+    [('one', 'Value one'), ('three', 'Value three'), ('two', 'Value two')]
     >>> factory.getValue('one')
     'one'
 

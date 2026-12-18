@@ -24,7 +24,7 @@ A widget example can be found in pyams_security_views principals widgets.
 
 from zope.component import getMultiAdapter
 from zope.interface import Interface
-from zope.schema.interfaces import IField
+from zope.schema.interfaces import IChoice, IField
 from zope.schema.vocabulary import SimpleVocabulary
 
 from pyams_form.interfaces import ITerms
@@ -33,7 +33,6 @@ from pyams_layer.interfaces import IFormLayer
 from pyams_skin.interfaces.widget import IDynamicSelectWidget
 from pyams_utils.adapter import adapter_config
 from pyams_utils.interfaces.form import IDataManager, NO_VALUE
-
 
 __docformat__ = 'restructuredtext'
 
@@ -55,28 +54,43 @@ class DynamicSelectWidgetTermsFactory(SimpleVocabulary):
         """Get terms from factory"""
         value = NO_VALUE
         result = []
-        if not self.widget.ignore_request:
-            widget_value = self.request.get_param(self.widget.name)
+        # extract original vocabulary terms
+        context = self.context
+        field = self.field.bind(context)
+        vocabulary = None
+        if IChoice.providedBy(field):
+            vocabulary = field.vocabulary
+            result.extend(vocabulary._terms)
+        # create new terms from request contents
+        widget = self.widget
+        if not widget.ignore_request:
+            widget_value = self.request.get_param(widget.name)
             if widget_value is not None:
                 value = widget_value
-        if (value is NO_VALUE) and (not self.widget.ignore_context):
-            value = getMultiAdapter((self.context, self.field), IDataManager).query()
+        if (value is NO_VALUE) and (not widget.ignore_context):
+            value = getMultiAdapter((context, field), IDataManager).query()
         if value and (value is not NO_VALUE):
             values = []
             if not isinstance(value, (list, dict, set)):
                 value = (value,)
             for val in value:
                 if isinstance(val, str):
-                    values.extend(val.split(self.widget.separator))
+                    values.extend(val.split(widget.separator))
                 else:
                     values.append(val)
             value = tuple(values)
             for token in value:
                 if not token:
                     continue
-                term = self.widget.term_factory(token)
+                term = widget.term_factory(token)
                 if term is not None:
-                    result.append(term)
+                    if vocabulary is None:
+                        result.append(term)
+                    else:
+                        try:
+                            term = vocabulary.getTermByToken(term.token)
+                        except LookupError:
+                            result.append(term)
         return result
 
     def getValue(self, value):  # pylint:disable=invalid-name
