@@ -52,23 +52,14 @@ class BootstrapThumbnailsSelectionField(Dict):
                          value_type=BootstrapThumbnailSelectionField(),
                          **kw)
         if isinstance(default_selection, str):
-            self.default_selection = {
-                size: default_selection
-                for size in BOOTSTRAP_SIZES.keys()
-            }
+            self.default_selection = dict.fromkeys(BOOTSTRAP_SIZES.keys(), default_selection)
         elif default_selection:
             self.default_selection = default_selection
         else:
-            self.default_selection = {
-                size: ''
-                for size in BOOTSTRAP_SIZES.keys()
-            }
+            self.default_selection = dict.fromkeys(BOOTSTRAP_SIZES.keys(), '')
         self.change_selection = change_selection
         if isinstance(default_width, int):
-            self.default_width = {
-                size: default_width
-                for size in BOOTSTRAP_SIZES.keys()
-            }
+            self.default_width = dict.fromkeys(BOOTSTRAP_SIZES.keys(), default_width)
         else:
             self.default_width = default_width
         self.change_width = change_width
@@ -101,10 +92,7 @@ class BootstrapDevicesBooleanField(Dict):
         super().__init__(key_type=BootstrapSizeField(required=True),
                          **kw)
         if isinstance(default, bool):
-            self.default_value = {
-                size: default
-                for size in BOOTSTRAP_SIZES.keys()
-            }
+            self.default_value = dict.fromkeys(BOOTSTRAP_SIZES.keys(), default)
         else:
             self.default_value = default
 

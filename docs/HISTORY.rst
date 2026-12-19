@@ -1,6 +1,10 @@
 Changelog
 =========
 
+3.1.1
+-----
+ - use dict.fromkeys() instead of dict comprehension in Bootstrap schema fields
+
 3.1.0
 -----
  - updated dynamic select widget terms factory to also get terms, when the widget is applied to a choice field,
